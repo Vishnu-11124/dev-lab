@@ -24,12 +24,28 @@ app.get("/", (req, res) => {
 
 app.post("/ai", async (req, res) => {
   const { input } = req.body;
-  let response = await ai.models.generateContent({
-    model: "gemini-3.5-flash",
-    contents: input,
-  });
 
-  return res.json({ response: response.text });
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash",
+
+      config: {
+        systemInstruction: "You are an assistant and your name is Lava.",
+      },
+
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: input }],
+        },
+      ],
+    });
+
+    return res.json({ response: response.text });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Something went wrong" });
+  }
 });
 
 const main = async () => {
