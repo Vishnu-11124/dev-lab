@@ -15,7 +15,7 @@ const Home = () => {
       </motion.h1>
       <motion.div
         initial={{ opacity: 0, y: 250, scale: 0.5 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        animate={{ opacity: 1, y: 0, scale: [.5,1,1,.5]}}
         transition={{ duration: 0.5, delay: 0.4 , ease: "easeIn"}}
         className="box"
       ></motion.div>
