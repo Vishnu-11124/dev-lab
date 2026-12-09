@@ -63,7 +63,7 @@ export async function getRecommendations(input: {
   const chain = promptTemplate.pipe(model);
 
   // .pipe(model) = LCEL - langchain expression langauage
-  // connecys componets into a chain
+  // connects componets into a chain
   // input - promptteample  -> variables - call model (gemini) - response
 
   const response = await chain.invoke({
